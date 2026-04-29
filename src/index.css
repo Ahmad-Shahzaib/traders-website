@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ThinkTrader-inspired design system. Dark navy + emerald green accents. All HSL. */
+
+@layer base {
+  :root {
+    /* Brand surfaces */
+    --background: 220 45% 8%;
+    --foreground: 210 30% 96%;
+
+    --surface: 220 40% 11%;
+    --surface-elevated: 220 35% 14%;
+    --surface-light: 0 0% 100%;
+    --surface-light-foreground: 220 45% 10%;
+
+    --card: 220 40% 11%;
+    --card-foreground: 210 30% 96%;
+
+    --popover: 220 40% 11%;
+    --popover-foreground: 210 30% 96%;
+
+    /* Emerald green primary (ThinkTrader-style) */
+    --primary: 152 72% 45%;
+    --primary-foreground: 220 45% 8%;
+    --primary-glow: 152 80% 55%;
+
+    --secondary: 220 30% 18%;
+    --secondary-foreground: 210 30% 96%;
+
+    --muted: 220 25% 16%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 152 72% 45%;
+    --accent-foreground: 220 45% 8%;
+
+    --destructive: 0 75% 58%;
+    --destructive-foreground: 210 30% 96%;
+
+    --success: 152 72% 45%;
+    --danger: 0 75% 58%;
+
+    --border: 220 30% 18%;
+    --input: 220 30% 18%;
+    --ring: 152 72% 45%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-hero: radial-gradient(ellipse at top, hsl(220 50% 14%) 0%, hsl(220 45% 8%) 60%);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(220 50% 14%) 0%, hsl(220 60% 18%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(220 35% 14%) 0%, hsl(220 40% 11%) 100%);
+
+    /* Shadows */
+    --shadow-glow: 0 0 60px hsl(var(--primary) / 0.25);
+    --shadow-soft: 0 10px 40px -10px hsl(220 60% 4% / 0.5);
+    --shadow-card: 0 20px 50px -20px hsl(220 60% 4% / 0.6);
+
+    /* Sidebar (unused but keep) */
+    --sidebar-background: 220 40% 11%;
+    --sidebar-foreground: 210 30% 96%;
+    --sidebar-primary: 152 72% 45%;
+    --sidebar-primary-foreground: 220 45% 8%;
+    --sidebar-accent: 220 30% 18%;
+    --sidebar-accent-foreground: 210 30% 96%;
+    --sidebar-border: 220 30% 18%;
+    --sidebar-ring: 152 72% 45%;
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .container-tight {
+    @apply mx-auto w-full max-w-6xl px-6;
+  }
+  .section {
+    @apply py-20 md:py-28;
+  }
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.2em] text-primary font-semibold;
+  }
+
+  /* Light themed section — overrides tokens locally so all child components adapt */
+  .section-light {
+    --background: 210 30% 98%;
+    --foreground: 220 45% 10%;
+    --surface: 210 25% 96%;
+    --surface-elevated: 0 0% 100%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 45% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 45% 10%;
+    --muted: 210 25% 94%;
+    --muted-foreground: 220 15% 40%;
+    --secondary: 210 25% 94%;
+    --secondary-foreground: 220 45% 10%;
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 25% 97%) 100%);
+    --shadow-card: 0 20px 50px -25px hsl(220 30% 30% / 0.15);
+    --shadow-soft: 0 10px 30px -10px hsl(220 30% 30% / 0.12);
+
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-hero {
+    background: var(--gradient-hero);
+  }
+  .bg-cta {
+    background: var(--gradient-cta);
+  }
+  .bg-card-gradient {
+    background: var(--gradient-card);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.4) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+}
